@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Kanumuri AI Tech</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #0f172a;
+    color: white;
+    line-height: 1.6;
+}
+
+header {
+    background: #020617;
+    padding: 20px;
+    text-align: center;
+}
+
+header h1 {
+    color: #38bdf8;
+    font-size: 32px;
+}
+
+nav {
+    margin-top: 15px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 10px;
+    font-size: 16px;
+}
+
+nav a:hover {
+    color: #38bdf8;
+}
+
+.hero {
+    text-align: center;
+    padding: 100px 20px;
+    background: linear-gradient(135deg, #0f172a, #1e3a8a);
+}
+
+.hero h2 {
+    font-size: 38px;
+    color: #38bdf8;
+}
+
+.hero p {
+    margin-top: 20px;
+    font-size: 18px;
+}
+
+section {
+    padding: 60px 20px;
+    text-align: center;
+}
+
+section h2 {
+    color: #38bdf8;
+    margin-bottom: 30px;
+}
+
+.projects {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.card {
+    background: #1e293b;
+    padding: 30px;
+    width: 300px;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 20px #38bdf8;
+}
+
+.card h3 {
+    color: #38bdf8;
+    margin-bottom: 15px;
+}
+
+.card p {
+    margin-bottom: 20px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 20px;
+    background: #0284c7;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.btn:hover {
+    background: #0369a1;
+}
+
+.disabled {
+    background: #475569;
+    cursor: not-allowed;
+}
+
+footer {
+    background: #020617;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+}
+
+@media (max-width: 600px) {
+    .hero h2 {
+        font-size: 28px;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 5px;
+    }
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+    <h1>Kanumuri AI Tech</h1>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<!-- HOME -->
+
+<div class="hero" id="home">
+
+    <h2>Welcome to Kanumuri AI Tech</h2>
+
+    <p>
+        Explore Artificial Intelligence,
+        Generative AI, Machine Learning,
+        and Agentic AI Applications.
+    </p>
+
+    <br>
+
+    <a href="#projects" class="btn">
+        Explore Projects
+    </a>
+
+</div>
+
+<!-- ABOUT -->
+
+<section id="about">
+
+    <h2>About Kanumuri AI Tech</h2>
+
+    <p>
+        Kanumuri AI Tech is a platform dedicated to
+        developing and demonstrating Artificial
+        Intelligence applications.
+    </p>
+
+    <p>
+        Our projects focus on Generative AI,
+        Machine Learning, Cloud Computing,
+        and Agentic AI.
+    </p>
+
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects">
+
+    <h2>Our AI Projects</h2>
+
+    <div class="projects">
+
+        <!-- OLLAMA CHATBOT -->
+
+        <div class="card">
+
+            <h3>🤖 Generative AI Chatbot</h3>
+
+            <p>
+                An AI chatbot powered by Ollama,
+                deployed using Docker and Streamlit.
+            </p>
+
+            <a
+                href="https://chatbot.kanumuriaitech.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn">
+
+                Launch Chatbot
+
+            </a>
+
+        </div>
+
+        <!-- MACHINE LEARNING -->
+
+        <div class="card">
+
+            <h3>📊 Machine Learning</h3>
+
+            <p>
+                Explore Machine Learning models,
+                predictions, and AI applications.
+            </p>
+
+            <span class="btn disabled">
+                Coming Soon
+            </span>
+
+        </div>
+
+        <!-- AGENTIC AI -->
+
+        <div class="card">
+
+            <h3>🧠 Agentic AI</h3>
+
+            <p>
+                Intelligent AI agents capable of
+                performing automated tasks.
+            </p>
+
+            <span class="btn disabled">
+                Coming Soon
+            </span>
+
+        </div>
+
+        <!-- RAG APPLICATION -->
+
+        <div class="card">
+
+            <h3>📚 RAG Application</h3>
+
+            <p>
+                Retrieval-Augmented Generation
+                applications using Large Language Models.
+            </p>
+
+            <span class="btn disabled">
+                Coming Soon
+            </span>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+    <h2>Contact</h2>
+
+    <p>
+        Interested in Artificial Intelligence,
+        Generative AI, and Cloud Technologies?
+    </p>
+
+    <p>
+        Connect with Kanumuri AI Tech.
+    </p>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p>
+        © 2026 Kanumuri AI Tech.
+        All Rights Reserved.
+    </p>
+
+    <p>
+        Powered by AWS | Docker | Ollama | Streamlit
+    </p>
+
+</footer>
+
+</body>
+</html>
