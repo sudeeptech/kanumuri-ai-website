@@ -1,22 +1,2088 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Lankababu Kanumuri | Data Engineering & Generative AI</title>
+
+<meta name="description"
+content="Lankababu Kanumuri - Data Engineering and Generative AI portfolio. Explore Python, SQL, PySpark, AWS, Ollama, RAG and AI projects.">
+
+<meta name="author" content="Lankababu Kanumuri">
+<meta name="theme-color" content="#070b16">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lankababu Kanumuri | Data Engineering & Generative AI">
+<meta property="og:description" content="Explore practical projects in Generative AI, RAG, cloud technologies and Data Engineering.">
+
+<link rel="icon" href="profile.jpg" type="image/jpeg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* THEME */
+
+:root {
+    --bg: #070b16;
+    --alt: #0b1222;
+    --surface: #101a2e;
+    --chip: #17243d;
+    --text: #f1f5f9;
+    --muted: #a2b0c4;
+    --accent: #38bdf8;
+    --accent2: #a78bfa;
+    --border: rgba(148,163,184,.18);
+    --header: rgba(7,11,22,.85);
+    --grad: linear-gradient(120deg,#38bdf8,#a78bfa);
+}
+
+[data-theme="light"] {
+    --bg: #f8fafc;
+    --alt: #eef2f8;
+    --surface: #ffffff;
+    --chip: #eef2f9;
+    --text: #0f172a;
+    --muted: #475569;
+    --accent: #0369a1;
+    --accent2: #6d28d9;
+    --border: rgba(15,23,42,.12);
+    --header: rgba(248,250,252,.88);
+    --grad: linear-gradient(120deg,#0369a1,#6d28d9);
+}
+
+/* GLOBAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 85px;
+}
+
+body {
+    font-family: 'DM Sans', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    overflow-x: hidden;
+    transition: background .3s, color .3s;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+    color: inherit;
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+h1, h2, h3, .logo {
+    font-family: 'Space Grotesk', Arial, sans-serif;
+}
+
+.container {
+    width: min(1120px, 90%);
+    margin: auto;
+}
+
+.section {
+    padding: 90px 0;
+}
+
+.alt {
+    background: var(--alt);
+}
+
+.grad {
+    background: var(--grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.heading {
+    text-align: center;
+    margin-bottom: 44px;
+}
+
+.eyebrow {
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.heading h2 {
+    font-size: clamp(30px,5vw,42px);
+    line-height: 1.25;
+    margin: 8px 0;
+}
+
+.heading p,
+.muted {
+    color: var(--muted);
+}
+
+.skip {
+    position: absolute;
+    left: -9999px;
+}
+
+.skip:focus {
+    left: 12px;
+    top: 12px;
+    z-index: 2000;
+    background: var(--surface);
+    padding: 8px 14px;
+    border-radius: 8px;
+}
+
+/* SCROLL PROGRESS */
+
+#progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 100%;
+    background: var(--grad);
+    transform-origin: left;
+    transform: scaleX(0);
+    z-index: 1100;
+}
+
+/* HEADER */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: var(--header);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+}
+
+.navbar {
+    min-height: 78px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-right: auto;
+    min-width: 0;
+}
+
+.profile-photo {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--accent);
+    flex-shrink: 0;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+nav a {
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 600;
+    transition: color .25s;
+}
+
+nav a:hover,
+nav a.active {
+    color: var(--accent);
+}
+
+.icon-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+}
+
+#menu {
+    display: none;
+}
+
+/* HERO */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+}
+
+.blob {
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    border-radius: 50%;
+    filter: blur(110px);
+    opacity: .22;
+    animation: float 12s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+
+.blob.a {
+    background: #38bdf8;
+    top: -80px;
+    right: -60px;
+}
+
+.blob.b {
+    background: #8b5cf6;
+    bottom: -140px;
+    left: -100px;
+    animation-delay: -6s;
+}
+
+@keyframes float {
+    to {
+        transform: translate(-60px,50px) scale(1.15);
+    }
+}
+
+.hero-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    gap: 40px;
+    align-items: center;
+    padding: 90px 0;
+}
+
+.badge {
+    display: inline-block;
+    padding: 6px 14px;
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    background: var(--surface);
+    font-size: 13px;
+    margin-bottom: 24px;
+}
+
+.hero h1 {
+    font-size: clamp(38px,5.5vw,62px);
+    line-height: 1.12;
+    letter-spacing: -1.5px;
+    margin-bottom: 18px;
+}
+
+.role {
+    font-size: clamp(19px,3vw,24px);
+    min-height: 1.8em;
+    margin-bottom: 16px;
+}
+
+#typed {
+    color: var(--accent);
+    font-weight: 700;
+    border-right: 2px solid var(--accent);
+    padding-right: 3px;
+}
+
+.hero p.muted {
+    font-size: 17px;
+    max-width: 620px;
+    margin-bottom: 30px;
+}
+
+/* BUTTONS */
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 13px;
+}
+
+.btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    transition: transform .25s, border-color .25s;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+}
+
+.btn.primary {
+    background: var(--grad);
+    color: #fff;
+    border-color: transparent;
+}
+
+[data-theme="dark"] .btn.primary {
+    color: #06111e;
+}
+
+/* TERMINAL */
+
+.terminal {
+    background: #0a101f;
+    color: #cbd5e1;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 30px 60px rgba(0,0,0,.3);
+    font: 13px/2 ui-monospace, Menlo, Consolas, monospace;
+    overflow: hidden;
+}
+
+.terminal .bar {
+    display: flex;
+    gap: 7px;
+    padding: 12px 16px;
+    border-bottom: 1px solid rgba(148,163,184,.18);
+}
+
+.terminal .bar i {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #f87171;
+}
+
+.terminal .bar i:nth-child(2) {
+    background: #fbbf24;
+}
+
+.terminal .bar i:nth-child(3) {
+    background: #4ade80;
+}
+
+.terminal pre {
+    padding: 18px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font: inherit;
+}
+
+.k {
+    color: #38bdf8;
+}
+
+.s {
+    color: #86efac;
+}
+
+/* TECHNOLOGY MARQUEE */
+
+.marquee {
+    overflow: hidden;
+    border-block: 1px solid var(--border);
+    background: var(--alt);
+    padding: 18px 0;
+}
+
+.track {
+    display: flex;
+    width: max-content;
+    animation: scroll 28s linear infinite;
+}
+
+.track span {
+    padding: 0 28px;
+    font-weight: 600;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.track span::before {
+    content: "✦ ";
+    color: var(--accent);
+}
+
+.marquee:hover .track {
+    animation-play-state: paused;
+}
+
+@keyframes scroll {
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* CARDS */
+
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    position: relative;
+    transition: transform .3s, border-color .3s;
+}
+
+.card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+        260px circle at var(--x,50%) var(--y,50%),
+        rgba(56,189,248,.12),
+        transparent 70%
+    );
+    opacity: 0;
+    transition: opacity .3s;
+    pointer-events: none;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent);
+}
+
+.card:hover::after {
+    opacity: 1;
+}
+
+.card h3 {
+    font-size: 20px;
+    margin-bottom: 12px;
+    line-height: 1.35;
+}
+
+/* ABOUT */
+
+.about {
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    gap: 40px;
+    align-items: start;
+}
+
+.about p {
+    color: var(--muted);
+    margin-bottom: 16px;
+}
+
+.about ul {
+    list-style: none;
+}
+
+.about li {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 14px 0;
+    padding-left: 26px;
+    position: relative;
+}
+
+.about li::before {
+    content: "◈";
+    color: var(--accent);
+    position: absolute;
+    left: 0;
+}
+
+/* GRIDS */
+
+.grid3 {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 20px;
+}
+
+.grid2 {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 22px;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tags span {
+    background: var(--chip);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 4px 10px;
+    font-size: 12px;
+}
+
+/* PROJECT FILTERS */
+
+.filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.filters button {
+    padding: 7px 18px;
+    border-radius: 30px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.filters button[aria-pressed="true"] {
+    background: var(--grad);
+    color: #fff;
+    border-color: transparent;
+}
+
+[data-theme="dark"] .filters button[aria-pressed="true"] {
+    color: #06111e;
+}
+
+/* PROJECTS */
+
+.project {
+    display: flex;
+    flex-direction: column;
+}
+
+.project[hidden] {
+    display: none;
+}
+
+.top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.emoji {
+    font-size: 28px;
+}
+
+.status {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #22c55e;
+}
+
+.status.wip {
+    color: #d97706;
+}
+
+.project p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 18px;
+    flex-grow: 1;
+}
+
+.project .tags {
+    margin-bottom: 20px;
+}
+
+.link {
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 14px;
+    position: relative;
+    z-index: 1;
+}
+
+.link.off {
+    color: var(--muted);
+}
+
+/* GITHUB REPOSITORIES */
+
+#repos {
+    margin-top: 56px;
+}
+
+#repos h3 {
+    text-align: center;
+    margin-bottom: 22px;
+}
+
+.repo {
+    display: flex;
+    flex-direction: column;
+    padding: 22px;
+    overflow-wrap: anywhere;
+}
+
+.repo h4 {
+    margin-bottom: 8px;
+}
+
+.repo p {
+    color: var(--muted);
+    font-size: 13px;
+    flex-grow: 1;
+    margin-bottom: 12px;
+}
+
+.repo small {
+    color: var(--accent);
+}
+
+/* EXPERIENCE */
+
+.timeline {
+    max-width: 800px;
+    margin: auto;
+    border-left: 2px solid var(--accent);
+    padding-left: 28px;
+}
+
+.timeline .card::before {
+    content: "";
+    position: absolute;
+    left: -36px;
+    top: 34px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--accent);
+}
+
+.timeline ul {
+    padding-left: 18px;
+    margin-top: 12px;
+}
+
+.timeline li,
+.timeline p {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 6px 0;
+}
+
+.company {
+    color: var(--accent);
+    font-weight: 700;
+}
+
+/* CONTACT */
+
+.contact {
+    text-align: center;
+    padding: 55px 24px;
+}
+
+.contact:hover {
+    transform: none;
+}
+
+.contact h2 {
+    font-size: clamp(30px,5vw,42px);
+    line-height: 1.25;
+    margin: 8px 0;
+}
+
+.contact p {
+    color: var(--muted);
+    max-width: 560px;
+    margin: 0 auto 26px;
+}
+
+.contact .buttons {
+    justify-content: center;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 28px 0;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+#totop {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    opacity: 0;
+    visibility: hidden;
+    transition: .3s;
+    z-index: 900;
+}
+
+#totop.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* REVEAL ANIMATION */
+
+.js .reveal {
+    opacity: 0;
+    translate: 0 28px;
+    transition: opacity .7s, translate .7s,
+                transform .3s, border-color .3s;
+}
+
+.js .reveal.in {
+    opacity: 1;
+    translate: 0 0;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1000px) {
+
+    nav {
+        gap: 14px;
+    }
+
+    nav a {
+        font-size: 13px;
+    }
+
+    .logo {
+        font-size: 19px;
+    }
+}
+
+@media(max-width:900px) {
+
+    .hero-grid,
+    .about {
+        grid-template-columns: minmax(0,1fr);
+    }
+
+    .grid3 {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+}
+
+@media(max-width:700px) {
+
+    .section {
+        padding: 68px 0;
+    }
+
+    .hero-grid {
+        padding: 56px 0;
+    }
+
+    .profile-photo {
+        width: 44px;
+        height: 44px;
+    }
+
+    .logo {
+        font-size: 17px;
+    }
+
+    .js #menu {
+        display: grid;
+    }
+
+    .js nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        gap: 16px;
+        padding: 20px;
+        background: var(--bg);
+        border-bottom: 1px solid var(--border);
+    }
+
+    .js nav.open {
+        display: flex;
+    }
+
+    html:not(.js) header {
+        position: static;
+    }
+
+    html:not(.js) .navbar {
+        flex-wrap: wrap;
+    }
+
+    html:not(.js) nav {
+        flex-wrap: wrap;
+        gap: 14px;
+    }
+
+    .grid2,
+    .grid3 {
+        grid-template-columns: minmax(0,1fr);
+    }
+
+    .buttons .btn {
+        width: 100%;
+    }
+}
+
+@media(max-width:380px) {
+
+    .logo {
+        font-size: 15px;
+    }
+
+    .brand {
+        gap: 8px;
+    }
+
+    .profile-photo {
+        width: 38px;
+        height: 38px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+</style>
+
+<script>
+document.documentElement.classList.add('js');
+
+try {
+    var savedTheme = localStorage.getItem('theme');
+
+    if(savedTheme === 'dark' || savedTheme === 'light') {
+        document.documentElement.dataset.theme = savedTheme;
+    }
+} catch(e) {}
+</script>
+
+</head>
+
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<div id="progress"></div>
+
+<!-- HEADER -->
+
 <header>
 
-    <div class="header-profile">
+    <div class="container navbar">
 
-        <img
-            src="profile.jpg"
-            alt="Lankababu Kanumuri"
-            class="profile-photo"
-        >
+        <a href="#home" class="brand">
 
-        <h1>Kanumuri AI Tech Solutions</h1>
+            <img
+                src="profile.jpg"
+                alt="Lankababu Kanumuri"
+                class="profile-photo"
+                width="52"
+                height="52"
+            >
+
+            <span class="logo">
+                Kanumuri<span>.AI</span>
+            </span>
+
+        </a>
+
+        <nav id="nav" aria-label="Main navigation">
+
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#experience">Experience</a>
+            <a href="#contact">Contact</a>
+
+        </nav>
+
+        <button
+            class="icon-btn"
+            id="theme"
+            type="button"
+            aria-label="Switch light or dark theme">
+            ◐
+        </button>
+
+        <button
+            class="icon-btn"
+            id="menu"
+            type="button"
+            aria-label="Open menu"
+            aria-expanded="false"
+            aria-controls="nav">
+            ☰
+        </button>
 
     </div>
 
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
-    </nav>
-
 </header>
+
+<main id="main">
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+    <div class="blob a"></div>
+    <div class="blob b"></div>
+
+    <div class="container hero-grid">
+
+        <div>
+
+            <span class="badge">
+                Data Engineering | Generative AI | Cloud
+            </span>
+
+            <h1>
+                Hello, I'm
+                <span class="grad">Lankababu!</span> 👋
+            </h1>
+
+            <p class="role">
+                <span id="typed">Data Engineer</span>
+            </p>
+
+            <p class="muted">
+                I build data engineering solutions and intelligent
+                AI applications using Python, SQL, PySpark,
+                Databricks, AWS and Generative AI.
+            </p>
+
+            <div class="buttons">
+
+                <a href="#projects" class="btn primary">
+                    Explore My Projects →
+                </a>
+
+                <a
+                    href="https://www.linkedin.com/in/lankababu-kanumuri-b5302a229"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn">
+                    LinkedIn ↗
+                </a>
+
+                <a
+                    href="https://github.com/sudeeptech"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn">
+                    GitHub ↗
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- ANIMATED CODE TERMINAL -->
+
+        <div class="terminal reveal" aria-hidden="true">
+
+            <div class="bar">
+                <i></i><i></i><i></i>
+            </div>
+
+<pre><span class="k">lankababu</span> = {
+  <span class="k">"focus"</span>: <span class="s">"Data &amp; Generative AI"</span>,
+  <span class="k">"stack"</span>: [
+    <span class="s">"Python"</span>,
+    <span class="s">"SQL"</span>,
+    <span class="s">"PySpark"</span>,
+    <span class="s">"AWS"</span>
+  ],
+  <span class="k">"projects"</span>: [
+    <span class="s">"Ollama Chatbot"</span>,
+    <span class="s">"RAG Assistant"</span>
+  ],
+  <span class="k">"website"</span>:
+    <span class="s">"kanumuriaitech.com"</span>
+}</pre>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- TECHNOLOGY MARQUEE -->
+
+<div class="marquee" aria-hidden="true">
+
+    <div class="track" id="track">
+
+        <span>Generative AI</span>
+        <span>Data Engineering</span>
+        <span>Python</span>
+        <span>SQL</span>
+        <span>PySpark</span>
+        <span>Azure Databricks</span>
+        <span>AWS</span>
+        <span>Ollama</span>
+        <span>RAG</span>
+        <span>Docker</span>
+        <span>ChromaDB</span>
+        <span>Machine Learning</span>
+
+    </div>
+
+</div>
+
+<!-- ABOUT -->
+
+<section class="section" id="about">
+
+    <div class="container">
+
+        <div class="heading reveal">
+
+            <span class="eyebrow">About Me</span>
+
+            <h2>
+                Turning Ideas Into
+                <span class="grad">Solutions</span>
+            </h2>
+
+            <p>
+                Exploring modern data engineering,
+                cloud technologies and Generative AI.
+            </p>
+
+        </div>
+
+        <div class="about">
+
+            <div class="reveal">
+
+                <h3>
+                    Building practical AI and data applications.
+                </h3>
+
+                <p>
+                    I'm Lankababu Kanumuri, a technology professional
+                    with a background in enterprise technical support
+                    and a strong interest in Data Engineering,
+                    Machine Learning and Generative AI.
+                </p>
+
+                <p>
+                    I work on practical projects using Python,
+                    SQL, PySpark, AWS, Docker, Ollama,
+                    Streamlit and Retrieval-Augmented Generation.
+                </p>
+
+                <p>
+                    Through Kanumuri AI Tech Solutions,
+                    I demonstrate my technical skills by
+                    building, deploying and improving
+                    real-world applications.
+                </p>
+
+            </div>
+
+            <div class="card reveal">
+
+                <h3>Areas of Focus</h3>
+
+                <ul>
+
+                    <li>
+                        Generative AI, LLMs and RAG applications
+                    </li>
+
+                    <li>
+                        Data pipelines, ETL and PySpark
+                    </li>
+
+                    <li>
+                        AWS cloud infrastructure and deployment
+                    </li>
+
+                    <li>
+                        Docker, GitHub Actions and CI/CD
+                    </li>
+
+                    <li>
+                        AI-powered support applications
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SKILLS -->
+
+<section class="section alt" id="skills">
+
+    <div class="container">
+
+        <div class="heading reveal">
+
+            <span class="eyebrow">Technical Skills</span>
+
+            <h2>
+                My <span class="grad">Tech Stack</span>
+            </h2>
+
+            <p>
+                Technologies I use and explore while
+                developing practical projects.
+            </p>
+
+        </div>
+
+        <div class="grid3">
+
+            <div class="card reveal">
+
+                <h3>Generative AI</h3>
+
+                <div class="tags">
+                    <span>LLMs</span>
+                    <span>Prompt Engineering</span>
+                    <span>RAG</span>
+                    <span>Embeddings</span>
+                    <span>Vector Search</span>
+                    <span>LangChain</span>
+                    <span>Ollama</span>
+                    <span>ChromaDB</span>
+                </div>
+
+            </div>
+
+            <div class="card reveal">
+
+                <h3>Programming & APIs</h3>
+
+                <div class="tags">
+                    <span>Python</span>
+                    <span>SQL</span>
+                    <span>REST APIs</span>
+                    <span>JSON</span>
+                    <span>FastAPI</span>
+                </div>
+
+            </div>
+
+            <div class="card reveal">
+
+                <h3>Data Engineering</h3>
+
+                <div class="tags">
+                    <span>PySpark</span>
+                    <span>Apache Spark</span>
+                    <span>ETL / ELT</span>
+                    <span>Azure Data Factory</span>
+                    <span>Azure Databricks</span>
+                    <span>ADLS Gen2</span>
+                    <span>Delta Lake</span>
+                </div>
+
+            </div>
+
+            <div class="card reveal">
+
+                <h3>Cloud & DevOps</h3>
+
+                <div class="tags">
+                    <span>AWS</span>
+                    <span>EC2</span>
+                    <span>Docker</span>
+                    <span>Linux</span>
+                    <span>Nginx</span>
+                    <span>Git</span>
+                    <span>GitHub Actions</span>
+                    <span>CI/CD</span>
+                </div>
+
+            </div>
+
+            <div class="card reveal">
+
+                <h3>Databases & Storage</h3>
+
+                <div class="tags">
+                    <span>SQL</span>
+                    <span>SQLite</span>
+                    <span>ChromaDB</span>
+                    <span>Vector Databases</span>
+                    <span>Amazon S3</span>
+                    <span>ADLS Gen2</span>
+                </div>
+
+            </div>
+
+            <div class="card reveal">
+
+                <h3>Frameworks & Tools</h3>
+
+                <div class="tags">
+                    <span>Streamlit</span>
+                    <span>GitHub</span>
+                    <span>Jupyter</span>
+                    <span>Docker Compose</span>
+                    <span>Ollama</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PROJECTS -->
+
+<section class="section" id="projects">
+
+    <div class="container">
+
+        <div class="heading reveal">
+
+            <span class="eyebrow">My Work</span>
+
+            <h2>
+                Featured <span class="grad">Projects</span>
+            </h2>
+
+            <p>
+                Practical applications across Generative AI,
+                Data Engineering and Machine Learning.
+            </p>
+
+        </div>
+
+        <div class="filters" role="group" aria-label="Filter projects">
+
+            <button type="button" data-filter="all" aria-pressed="true">
+                All
+            </button>
+
+            <button type="button" data-filter="genai" aria-pressed="false">
+                Generative AI
+            </button>
+
+            <button type="button" data-filter="data" aria-pressed="false">
+                Data Engineering
+            </button>
+
+            <button type="button" data-filter="ml" aria-pressed="false">
+                Machine Learning
+            </button>
+
+        </div>
+
+        <div class="grid2">
+
+            <!-- CHATBOT -->
+
+            <article class="card project reveal" data-cat="genai">
+
+                <div class="top">
+                    <span class="emoji">🤖</span>
+                    <span class="status">Live Application</span>
+                </div>
+
+                <h3>Generative AI Chatbot</h3>
+
+                <p>
+                    An interactive AI chatbot powered by
+                    Ollama and Streamlit, deployed using
+                    Docker Compose on AWS EC2.
+                </p>
+
+                <div class="tags">
+                    <span>Ollama</span>
+                    <span>Streamlit</span>
+                    <span>Docker</span>
+                    <span>AWS EC2</span>
+                </div>
+
+                <a
+                    class="link"
+                    href="https://chatbot.kanumuriaitech.com"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    Launch Chatbot ↗
+                </a>
+
+            </article>
+
+            <!-- RAG -->
+
+            <article class="card project reveal" data-cat="genai">
+
+                <div class="top">
+                    <span class="emoji">📚</span>
+                    <span class="status wip">Deployment Planned</span>
+                </div>
+
+                <h3>RAG Knowledge Assistant</h3>
+
+                <p>
+                    A Retrieval-Augmented Generation application
+                    designed to answer questions using PDF documents,
+                    vector embeddings and a locally hosted LLM.
+                    Includes shared knowledge-base search and
+                    user document uploads.
+                </p>
+
+                <div class="tags">
+                    <span>Python</span>
+                    <span>LangChain</span>
+                    <span>ChromaDB</span>
+                    <span>Ollama</span>
+                    <span>Streamlit</span>
+                </div>
+
+                <!--
+                After deploying your RAG application, replace
+                the span below with:
+
+                <a
+                    class="link"
+                    href="https://rag.kanumuriaitech.com"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    Launch RAG Assistant ↗
+                </a>
+                -->
+
+                <span class="link off">
+                    Coming Soon
+                </span>
+
+            </article>
+
+            <!-- DATA ENGINEERING -->
+
+            <article class="card project reveal" data-cat="data">
+
+                <div class="top">
+                    <span class="emoji">⚙️</span>
+                    <span class="status wip">Project Showcase</span>
+                </div>
+
+                <h3>Data Engineering Projects</h3>
+
+                <p>
+                    Explore projects involving Python, SQL,
+                    PySpark, ETL pipelines, cloud storage
+                    and data transformation.
+                </p>
+
+                <div class="tags">
+                    <span>Python</span>
+                    <span>SQL</span>
+                    <span>PySpark</span>
+                    <span>Databricks</span>
+                </div>
+
+                <a
+                    class="link"
+                    href="https://github.com/sudeeptech"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    Explore GitHub ↗
+                </a>
+
+            </article>
+
+            <!-- MACHINE LEARNING -->
+
+            <article class="card project reveal" data-cat="ml">
+
+                <div class="top">
+                    <span class="emoji">📊</span>
+                    <span class="status wip">Coming Soon</span>
+                </div>
+
+                <h3>Machine Learning</h3>
+
+                <p>
+                    Upcoming projects exploring machine learning
+                    algorithms, predictive models,
+                    data preprocessing and model evaluation.
+                </p>
+
+                <div class="tags">
+                    <span>Python</span>
+                    <span>Machine Learning</span>
+                    <span>Data Analysis</span>
+                </div>
+
+                <span class="link off">
+                    Coming Soon
+                </span>
+
+            </article>
+
+            <!-- AGENTIC AI -->
+
+            <article class="card project reveal" data-cat="genai">
+
+                <div class="top">
+                    <span class="emoji">🧠</span>
+                    <span class="status wip">Coming Soon</span>
+                </div>
+
+                <h3>Agentic AI Applications</h3>
+
+                <p>
+                    Exploring intelligent AI agents,
+                    tool calling, workflow orchestration
+                    and automated task execution.
+                </p>
+
+                <div class="tags">
+                    <span>LLMs</span>
+                    <span>Python</span>
+                    <span>AI Agents</span>
+                    <span>APIs</span>
+                </div>
+
+                <span class="link off">
+                    Coming Soon
+                </span>
+
+            </article>
+
+        </div>
+
+        <!-- GITHUB REPOSITORIES -->
+
+        <div id="repos" hidden>
+
+            <h3>Latest from GitHub</h3>
+
+            <div class="grid3" id="repo-list"></div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- EXPERIENCE -->
+
+<section class="section alt" id="experience">
+
+    <div class="container">
+
+        <div class="heading reveal">
+
+            <span class="eyebrow">Professional Journey</span>
+
+            <h2>
+                My <span class="grad">Experience</span>
+            </h2>
+
+        </div>
+
+        <div class="timeline">
+
+            <div class="card reveal">
+
+                <h3>Enterprise Technical Support</h3>
+
+                <div class="company">
+                    HPE Support Environment
+                </div>
+
+                <p>
+                    Experience supporting enterprise technology
+                    environments, investigating technical issues
+                    and assisting customers with platform services.
+                </p>
+
+                <ul>
+
+                    <li>
+                        Troubleshooting enterprise platform
+                        and service-related issues.
+                    </li>
+
+                    <li>
+                        Working with HPE GreenLake
+                        and related support workflows.
+                    </li>
+
+                    <li>
+                        Technical investigation,
+                        documentation and customer communication.
+                    </li>
+
+                    <li>
+                        Building personal projects in
+                        Data Engineering, Generative AI,
+                        Docker and cloud deployment.
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="section" id="contact">
+
+    <div class="container">
+
+        <div class="card contact reveal">
+
+            <span class="eyebrow">Let's Connect</span>
+
+            <h2>
+                Let's Build Something
+                <span class="grad">Innovative</span>
+            </h2>
+
+            <p>
+                Interested in Generative AI,
+                Data Engineering, cloud technologies
+                or technical opportunities?
+                Let's connect.
+            </p>
+
+            <div class="buttons">
+
+                <a
+                    class="btn primary"
+                    href="mailto:kanumurilankababuds@gmail.com">
+                    ✉ Email Me
+                </a>
+
+                <button
+                    class="btn"
+                    id="copy"
+                    type="button">
+                    Copy Email
+                </button>
+
+                <a
+                    class="btn"
+                    href="tel:+7569656677">
+                    ☎ Call Me
+                </a>
+
+                <a
+                    class="btn"
+                    href="https://www.linkedin.com/in/lankababu-kanumuri-b5302a229"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    LinkedIn ↗
+                </a>
+
+                <a
+                    class="btn"
+                    href="https://github.com/sudeeptech"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    GitHub ↗
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="container">
+
+        <p>
+            © <span id="year">2026</span>
+            <strong>Kanumuri AI Tech Solutions</strong>.
+            All Rights Reserved.
+        </p>
+
+        <p>
+            Built with HTML, CSS and JavaScript.
+            Hosted on AWS.
+        </p>
+
+    </div>
+
+</footer>
+
+<button
+    class="icon-btn"
+    id="totop"
+    type="button"
+    aria-label="Back to top">
+    ↑
+</button>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+(function() {
+
+    var $ = function(s) {
+        return document.querySelector(s);
+    };
+
+    var $$ = function(s) {
+        return Array.prototype.slice.call(
+            document.querySelectorAll(s)
+        );
+    };
+
+    var root = document.documentElement;
+
+    var reduced = matchMedia(
+        '(prefers-reduced-motion: reduce)'
+    ).matches;
+
+    /* COPYRIGHT YEAR */
+
+    $('#year').textContent = new Date().getFullYear();
+
+    /* THEME SWITCH */
+
+    $('#theme').onclick = function() {
+
+        var next = root.dataset.theme === 'dark'
+            ? 'light'
+            : 'dark';
+
+        root.dataset.theme = next;
+
+        try {
+            localStorage.setItem('theme', next);
+        } catch(e) {}
+
+    };
+
+    /* MOBILE MENU */
+
+    var nav = $('#nav');
+    var menu = $('#menu');
+
+    function setMenu(open) {
+
+        nav.classList.toggle('open', open);
+
+        menu.setAttribute(
+            'aria-expanded',
+            String(open)
+        );
+
+        menu.setAttribute(
+            'aria-label',
+            open ? 'Close menu' : 'Open menu'
+        );
+
+    }
+
+    menu.onclick = function() {
+        setMenu(!nav.classList.contains('open'));
+    };
+
+    nav.addEventListener('click', function(e) {
+
+        if(e.target.tagName === 'A') {
+            setMenu(false);
+        }
+
+    });
+
+    addEventListener('keydown', function(e) {
+
+        if(e.key === 'Escape') {
+            setMenu(false);
+        }
+
+    });
+
+    /* SCROLL PROGRESS */
+
+    function onScroll() {
+
+        var max = root.scrollHeight - innerHeight;
+
+        $('#progress').style.transform =
+            'scaleX(' + (max > 0 ? scrollY / max : 0) + ')';
+
+        $('#totop').classList.toggle(
+            'show',
+            scrollY > 500
+        );
+
+        var current = 'home';
+
+        $$('main section[id]').forEach(function(s) {
+
+            if(s.getBoundingClientRect().top < 140) {
+                current = s.id;
+            }
+
+        });
+
+        if(max > 0 && scrollY >= max - 2) {
+            current = 'contact';
+        }
+
+        $$('#nav a').forEach(function(a) {
+
+            a.classList.toggle(
+                'active',
+                a.getAttribute('href') === '#' + current
+            );
+
+        });
+
+    }
+
+    addEventListener('scroll', onScroll, {
+        passive: true
+    });
+
+    onScroll();
+
+    /* BACK TO TOP */
+
+    $('#totop').onclick = function() {
+
+        scrollTo({
+            top: 0,
+            behavior: reduced ? 'auto' : 'smooth'
+        });
+
+    };
+
+    /* SCROLL REVEAL */
+
+    if('IntersectionObserver' in window) {
+
+        var io = new IntersectionObserver(
+            function(list) {
+
+                list.forEach(function(e) {
+
+                    if(e.isIntersecting) {
+
+                        e.target.classList.add('in');
+
+                        io.unobserve(e.target);
+
+                    }
+
+                });
+
+            },
+            {
+                threshold: .1
+            }
+        );
+
+        $$('.reveal').forEach(function(el) {
+            io.observe(el);
+        });
+
+    } else {
+
+        $$('.reveal').forEach(function(el) {
+            el.classList.add('in');
+        });
+
+    }
+
+    /* TYPING ANIMATION */
+
+    if(!reduced) {
+
+        var words = [
+            'Data Engineer',
+            'Generative AI Engineer',
+            'RAG Developer',
+            'Python Developer'
+        ];
+
+        var w = 0;
+        var i = words[0].length;
+        var del = true;
+        var typed = $('#typed');
+
+        (function type() {
+
+            var word = words[w];
+
+            i += del ? -1 : 1;
+
+            typed.textContent = word.slice(0, i);
+
+            var wait = del ? 45 : 90;
+
+            if(!del && i === word.length) {
+
+                del = true;
+                wait = 1600;
+
+            } else if(del && i === 0) {
+
+                del = false;
+                w = (w + 1) % words.length;
+                wait = 300;
+
+            }
+
+            setTimeout(type, wait);
+
+        })();
+
+    }
+
+    /* TECHNOLOGY MARQUEE */
+
+    var track = $('#track');
+
+    track.innerHTML += track.innerHTML;
+
+    /* CARD HOVER EFFECT */
+
+    $$('.card').forEach(function(c) {
+
+        c.addEventListener('pointermove', function(e) {
+
+            var r = c.getBoundingClientRect();
+
+            c.style.setProperty(
+                '--x',
+                (e.clientX - r.left) + 'px'
+            );
+
+            c.style.setProperty(
+                '--y',
+                (e.clientY - r.top) + 'px'
+            );
+
+        });
+
+    });
+
+    /* PROJECT FILTERS */
+
+    $$('.filters button').forEach(function(b) {
+
+        b.onclick = function() {
+
+            $$('.filters button').forEach(function(x) {
+
+                x.setAttribute(
+                    'aria-pressed',
+                    String(x === b)
+                );
+
+            });
+
+            $$('.project').forEach(function(p) {
+
+                p.hidden =
+                    b.dataset.filter !== 'all' &&
+                    p.dataset.cat !== b.dataset.filter;
+
+            });
+
+        };
+
+    });
+
+    /* COPY EMAIL */
+
+    $('#copy').onclick = function() {
+
+        var btn = this;
+
+        var email =
+            'kanumurilankababuds@gmail.com';
+
+        function done(msg) {
+
+            btn.textContent = msg;
+
+            setTimeout(function() {
+                btn.textContent = 'Copy Email';
+            }, 2500);
+
+        }
+
+        if(navigator.clipboard &&
+           navigator.clipboard.writeText) {
+
+            navigator.clipboard.writeText(email)
+                .then(function() {
+                    done('Copied ✓');
+                })
+                .catch(function() {
+                    done(email);
+                });
+
+        } else {
+
+            done(email);
+
+        }
+
+    };
+
+    /* LIVE GITHUB REPOSITORIES */
+
+    fetch(
+        'https://api.github.com/users/sudeeptech/repos?sort=pushed&per_page=30'
+    )
+
+    .then(function(r) {
+
+        if(!r.ok) {
+            throw new Error(r.status);
+        }
+
+        return r.json();
+
+    })
+
+    .then(function(repos) {
+
+        var list = repos.filter(function(r) {
+
+            return !r.fork && !r.archived;
+
+        }).slice(0, 6);
+
+        if(!list.length) {
+            return;
+        }
+
+        list.forEach(function(r) {
+
+            var a = document.createElement('a');
+
+            a.className = 'card repo';
+
+            a.href = r.html_url;
+
+            a.target = '_blank';
+
+            a.rel = 'noopener noreferrer';
+
+            [
+                ['h4', r.name],
+                ['p', r.description || 'View the code on GitHub.'],
+                [
+                    'small',
+                    (r.language || 'Repository') +
+                    ' · ★ ' +
+                    r.stargazers_count
+                ]
+            ].forEach(function(x) {
+
+                var el = document.createElement(x[0]);
+
+                el.textContent = x[1];
+
+                a.appendChild(el);
+
+            });
+
+            $('#repo-list').appendChild(a);
+
+        });
+
+        $('#repos').hidden = false;
+
+    })
+
+    .catch(function() {
+        // Keep the repository section hidden if GitHub is unavailable.
+    });
+
+})();
+
+</script>
+
+</body>
+</html>
