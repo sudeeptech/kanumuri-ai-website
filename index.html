@@ -8,10 +8,9 @@
     <meta name="description"
           content="Kanumuri AI Tech Solutions - Explore Data Engineering, Generative AI, Machine Learning, RAG, and Agentic AI projects.">
 
-    <title>Kanumuri AI Tech</title>
+    <title>Kanumuri AI Tech Solutions | Lankababu Kanumuri</title>
 
     <style>
-
         * {
             margin: 0;
             padding: 0;
@@ -57,21 +56,54 @@
             color: #38bdf8;
         }
 
-        /* FULL-WIDTH HOMEPAGE BANNER */
+        /* HOMEPAGE HERO */
 
         .hero {
-            width: 100%;
-            margin: 0;
-            padding: 0;
-            background-color: #020617;
-            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            padding: 80px 8%;
+            background: #020617;
+            min-height: 500px;
         }
 
-        .hero img {
+        .hero-content {
+            flex: 1;
+            min-width: 0;
+            text-align: left;
+        }
+
+        .hero-content h1 {
+            font-size: 44px;
+            color: #38bdf8;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        .hero-content h2 {
+            font-size: 24px;
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            color: #cbd5e1;
+            margin-bottom: 30px;
+            max-width: 550px;
+        }
+
+        .hero-image {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .hero-image img {
             display: block;
             width: 100%;
             height: auto;
-            object-fit: contain;
+            border-radius: 12px;
         }
 
         /* SECTIONS */
@@ -85,6 +117,19 @@
             color: #38bdf8;
             margin-bottom: 30px;
             font-size: 30px;
+        }
+
+        /* HERO OVERRIDES */
+
+        section.hero {
+            padding: 80px 8%;
+            text-align: left;
+        }
+
+        .hero-content h2 {
+            color: white;
+            font-size: 24px;
+            margin-bottom: 20px;
         }
 
         /* ABOUT */
@@ -149,6 +194,11 @@
             cursor: not-allowed;
         }
 
+        .disabled:hover {
+            background: #475569;
+            transform: none;
+        }
+
         /* CONTACT */
 
         #contact p {
@@ -181,7 +231,46 @@
             margin-bottom: 8px;
         }
 
-        /* MOBILE RESPONSIVE */
+        /* TABLET AND MOBILE */
+
+        @media (max-width: 768px) {
+
+            .hero,
+            section.hero {
+                flex-direction: column;
+                padding: 50px 20px;
+                gap: 30px;
+                min-height: auto;
+            }
+
+            .hero-content {
+                width: 100%;
+                text-align: center;
+            }
+
+            .hero-content h1 {
+                font-size: 32px;
+            }
+
+            .hero-content h2 {
+                font-size: 20px;
+            }
+
+            .hero-content p {
+                font-size: 16px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-image {
+                width: 100%;
+            }
+
+            .hero-image img {
+                width: 100%;
+                height: auto;
+            }
+        }
 
         @media (max-width: 600px) {
 
@@ -208,11 +297,6 @@
                 max-width: 350px;
             }
 
-            .hero img {
-                width: 100%;
-                height: auto;
-            }
-
             .contact-buttons {
                 flex-direction: column;
                 align-items: center;
@@ -222,7 +306,6 @@
                 width: 220px;
             }
         }
-
     </style>
 </head>
 
@@ -243,17 +326,39 @@
 
     </header>
 
-    <!-- FULL-WIDTH HOMEPAGE BANNER -->
+    <!-- HOMEPAGE HERO -->
 
-    <div class="hero" id="home">
+    <section class="hero" id="home">
 
-        <img
-            src="data-genai-banner.png"
-            alt="Data Engineering, ETL Pipelines, Cloud Computing, Generative AI, RAG and AI Agents"
-            fetchpriority="high"
-        >
+        <div class="hero-content">
 
-    </div>
+            <h1>Hello, I'm Lankababu! 👋</h1>
+
+            <h2>Data Engineer | Generative AI Engineer</h2>
+
+            <p>
+                I build data engineering solutions and intelligent
+                AI applications using Python, SQL, PySpark,
+                Databricks, AWS and Generative AI.
+            </p>
+
+            <a href="#projects" class="btn">
+                Explore My Projects
+            </a>
+
+        </div>
+
+        <div class="hero-image">
+
+            <img
+                src="data-genai-banner.png"
+                alt="Data Engineering, ETL Pipelines, Cloud Computing, Generative AI, RAG and AI Agents"
+                fetchpriority="high"
+            >
+
+        </div>
+
+    </section>
 
     <!-- ABOUT -->
 
